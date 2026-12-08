@@ -556,6 +556,88 @@ html {
   }
 }
 
+/* Team portraits use a fixed circular window so the source images crop consistently. */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 192px);
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.team-card {
+  width: 192px;
+  min-height: 204px;
+  height: 100%;
+  padding: 12px 8px 16px;
+}
+
+.team-portrait-frame {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #eb7047;
+}
+
+.team-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.team-portrait-ayush {
+  transform: scale(1.04);
+}
+
+.team-portrait-yashas {
+  transform: scale(1.5);
+}
+
+@media (min-width: 600px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 192px);
+  }
+}
+
+@media (min-width: 976px) and (max-width: 1439px) {
+  #aboutus .about-content {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  #aboutus > div {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  #aboutus > div > div:first-child {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+@media (min-width: 976px) {
+  #aboutus .about-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .team-grid {
+    width: 100%;
+    max-width: 828px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .team-card {
+    width: 100%;
+  }
+}
+
 .fixed {
   position: fixed;
 }
